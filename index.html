@@ -9,6 +9,11 @@
   <body>
     <main id="app">
       <p id="status" role="status">Starting...</p>
+      <div class="stage">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <pre id="features" aria-live="off"></pre>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

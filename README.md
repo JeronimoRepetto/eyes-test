@@ -20,3 +20,11 @@ pnpm dev       # start the dev server, then open the printed URL and allow the c
 pnpm test      # run unit tests (Vitest)
 pnpm build     # typecheck and build to dist/
 ```
+
+## Structure
+
+- `src/gaze/` - pure domain: landmark types, MediaPipe mesh indices, iris feature extraction (unit-tested), and the `FaceLandmarkSource` port
+- `src/camera/` - webcam adapter (`getUserMedia`)
+- `src/face-tracking/` - MediaPipe Face Landmarker adapter implementing the port (wasm and model load from CDN)
+- `src/ui/` - debug overlay: mirrored video, iris/corner/lid points, raw feature values and FPS
+- `src/main.ts` - composition root

@@ -23,3 +23,31 @@ body {
   margin: 0;
   font-size: 1rem;
 }
+
+.stage {
+  position: relative;
+  width: min(90vw, 960px);
+}
+
+/* Mirror video and overlay together so the view behaves like a mirror. */
+#video,
+#overlay {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1);
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+#features {
+  margin: 0;
+  min-height: 5lh;
+  font: 0.85rem/1.4 ui-monospace, monospace;
+  white-space: pre;
+}
