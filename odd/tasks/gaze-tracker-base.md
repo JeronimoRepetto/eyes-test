@@ -52,7 +52,7 @@ Test project to learn and validate webcam-based gaze estimation in the browser.
   - `pnpm test`: "No test files found, exiting with code 0" (`passWithNoTests` until T2 adds tests).
   - `pnpm build`: `tsc --noEmit && vite build` OK, built in 55ms.
   - Runtime harness: N/A for T1 (static placeholder page only).
-- T2 (pipeline) — commit `feat(gaze): track iris landmarks from webcam with debug overlay` (hash recorded in the follow-up docs commit). Added `@mediapipe/tasks-vision` 1.3.0.
+- T2 (pipeline) — commit `feat(gaze): track iris landmarks from webcam with debug overlay` `d556915`. Added `@mediapipe/tasks-vision` 1.3.0.
   - RED: `pnpm test` with a throwing stub → "Tests 7 failed (7)" (Error: not implemented).
   - GREEN: `pnpm test` → "Test Files 1 passed (1), Tests 7 passed (7)".
   - `pnpm build`: `tsc --noEmit && vite build` OK, 11 modules, built in 54ms. Typecheck probe with a deliberate TS2322 error failed as expected (TS 7 `tsc` really typechecks).
