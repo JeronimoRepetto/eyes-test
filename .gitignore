@@ -4,3 +4,4 @@ coverage/
 .codegraph/
 *.log
 .DS_Store
+.atl/
