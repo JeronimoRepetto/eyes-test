@@ -21,6 +21,14 @@ pnpm test      # run unit tests (Vitest)
 pnpm build     # typecheck and build to dist/
 ```
 
+## Live demo
+
+Deployed to GitHub Pages on every push to `main`:
+https://jeronimorepetto.github.io/eyes-test/
+
+The workflow is `.github/workflows/deploy-pages.yml` (test, build, deploy `dist/`).
+Pages serves over HTTPS, which the browser requires for camera access.
+
 ## Structure
 
 - `src/gaze/` - pure domain: landmark types, MediaPipe mesh indices, iris feature extraction (unit-tested), and the `FaceLandmarkSource` port
