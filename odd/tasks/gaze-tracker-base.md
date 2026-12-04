@@ -1,0 +1,58 @@
+# Feature: gaze-tracker-base
+
+## Objective
+
+Show on screen, inside the browser, where the user's eyes are looking, using only a regular webcam.
+
+## Problem
+
+A webcam gives no gaze direction directly. We need face/iris landmarks (MediaPipe Face Landmarker), a per-user calibration that maps iris features to screen coordinates, and smoothing so the marker is usable.
+
+## Why
+
+Test project to learn and validate webcam-based gaze estimation in the browser.
+
+## Scope
+
+- In: browser-only app (Vite + TypeScript), MediaPipe Face Landmarker (`@mediapipe/tasks-vision`), iris feature extraction, debug overlay, later calibration + regression + smoothing + gaze dot.
+- Out: OS-wide overlay, backend, multi-face, persistence of calibration between sessions (for now).
+
+## Constraints
+
+- Accuracy expectation: zone-level (a few cm), not pixel-level.
+- Domain logic (features, calibration, regression, smoothing) stays pure and unit-tested; MediaPipe and `getUserMedia` stay behind adapters (hexagonal, screaming structure).
+- Package manager: pnpm. Artifacts in English.
+
+## Delivery strategy
+
+`ask-on-risk` (default). Forecast for T1+T2: ~350-450 authored lines.
+
+## Tasks
+
+- [x] **T1** — Scaffold: Vite + TypeScript (strict) + Vitest, screaming folder structure, `.gitignore`, README with run instructions. Route: delegated (writer trigger: 2+ non-trivial files).
+- [ ] **T2** — Webcam + Face Landmarker pipeline: camera adapter, MediaPipe adapter, pure iris-feature extraction (unit-tested), debug overlay showing mirrored video + iris points + raw feature values. Route: delegated (same writer).
+- [ ] **T3** — Calibration (9 points) + regression (iris features → screen x/y) + smoothing + gaze dot. Route: TBD. Next step, not part of "base".
+
+## Acceptance criteria (T1+T2)
+
+- `pnpm dev` serves the app; after camera permission, the mirrored video shows with both iris centers marked.
+- `pnpm test` passes (feature extraction tests).
+- `pnpm build` and typecheck pass.
+
+## Checks
+
+- `pnpm test`, `pnpm build` (includes typecheck), manual run in browser (user).
+
+## Progress / evidence
+
+- Branch `feat/gaze-tracker-base` created from unborn `main`.
+- RDD: off (global) → no native review; `gentle-ai review assess` per commit for verification tier.
+- T1 (scaffold) — commit `chore: scaffold vite typescript app with vitest`. Toolchain: typescript 7.0.2 (native `tsc` works for `--noEmit`), vite 8.4.1, vitest 5.1.2, pnpm 11.1.1, Node 24.11.1.
+  - `pnpm install`: Done, +38 packages.
+  - `pnpm test`: "No test files found, exiting with code 0" (`passWithNoTests` until T2 adds tests).
+  - `pnpm build`: `tsc --noEmit && vite build` OK, built in 55ms.
+  - Runtime harness: N/A for T1 (static placeholder page only).
+
+## Next step
+
+Run T1+T2 via one delegated writer.
