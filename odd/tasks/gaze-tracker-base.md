@@ -45,20 +45,26 @@ Test project to learn and validate webcam-based gaze estimation in the browser.
 
 ## Progress / evidence
 
-- Branch `feat/gaze-tracker-base` created from unborn `main`.
+- Branch `feat/gaze-tracker-base` rebased onto empty root commit `55a1733` on `main` (remote was empty; needed a PR base). Hashes below are post-rebase.
 - RDD: off (global) → no native review; `gentle-ai review assess` per commit for verification tier.
-- T1 (scaffold) — commit `0e11fc6` `chore: scaffold vite typescript app with vitest`. Toolchain: typescript 7.0.2 (native `tsc` works for `--noEmit`), vite 8.4.1, vitest 5.1.2, pnpm 11.1.1, Node 24.11.1.
+- T1 (scaffold) — commit `60b6e1e` `chore: scaffold vite typescript app with vitest`. Toolchain: typescript 7.0.2 (native `tsc` works for `--noEmit`), vite 8.4.1, vitest 5.1.2, pnpm 11.1.1, Node 24.11.1.
   - `pnpm install`: Done, +38 packages.
   - `pnpm test`: "No test files found, exiting with code 0" (`passWithNoTests` until T2 adds tests).
   - `pnpm build`: `tsc --noEmit && vite build` OK, built in 55ms.
   - Runtime harness: N/A for T1 (static placeholder page only).
-- T2 (pipeline) — commit `feat(gaze): track iris landmarks from webcam with debug overlay` `d556915`. Added `@mediapipe/tasks-vision` 1.3.0.
+- T2 (pipeline) — commit `feat(gaze): track iris landmarks from webcam with debug overlay` `7e8df22`. Added `@mediapipe/tasks-vision` 1.3.0.
   - RED: `pnpm test` with a throwing stub → "Tests 7 failed (7)" (Error: not implemented).
   - GREEN: `pnpm test` → "Test Files 1 passed (1), Tests 7 passed (7)".
   - `pnpm build`: `tsc --noEmit && vite build` OK, 11 modules, built in 54ms. Typecheck probe with a deliberate TS2322 error failed as expected (TS 7 `tsc` really typechecks).
   - Landmark indices verified against MediaPipe `FaceLandmarksConnections` (tasks/python/vision/face_landmarker.py): RIGHT_EYE 33…133 with lids 159/145, RIGHT_IRIS ring 469-472 (+center 468); LEFT_EYE 362…263 with lids 386/374, LEFT_IRIS ring 474-477 (+center 473). Sides are the subject's anatomy.
   - Size: ~610 authored lines (excluding lockfile), above the ~400 heuristic; kept as one work unit (domain + tests + adapters + overlay are one runnable behavior).
   - Runtime harness: webcam not testable by the writer; manual `pnpm dev` run by the user is pending.
+
+- Parent spot check: `pnpm test` 7/7 passed, `pnpm build` OK. `gentle-ai review assess` risk=high (RDD off) → independent verifier: no blockers.
+  - should-fix: `src/main.ts:51` rAF loop dies if `detect` throws (no try/catch, no reschedule).
+  - should-fix: `src/main.ts:67-82` webcam stream never stopped on later failures (model load / `play()`); `play()` errors not wrapped in `CameraError`.
+  - nits: no CPU fallback for GPU delegate; extraction failure reason hidden as "No face"; `NotReadableError` mapped to unknown; tests derive fixtures from production indices; no head-roll test.
+  - Status: pending user decision (not yet in scope).
 
 ## Next step
 
